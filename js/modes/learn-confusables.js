@@ -147,6 +147,9 @@
     `;
 
     root.querySelectorAll('#confChips .chip-btn').forEach(btn => {
+      if (btn.classList.contains('active') && btn.scrollIntoView) {
+        btn.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+      }
       btn.addEventListener('click', () => {
         comparing = false;
         activeGroup = list[Number(btn.dataset.idx)];

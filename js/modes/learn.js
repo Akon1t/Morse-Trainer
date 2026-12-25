@@ -30,7 +30,11 @@
 
     if (!root) return;
     root.querySelectorAll('.chip-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.sub === id);
+      const isAct = b.dataset.sub === id;
+      b.classList.toggle('active', isAct);
+      if (isAct && b.scrollIntoView) {
+        b.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+      }
     });
     const badge = root.querySelector('#learnUnlocked');
     if (badge) badge.textContent = `Открыто ${MT.state.unlocked}/${MT.KOCH_ORDER.length}`;

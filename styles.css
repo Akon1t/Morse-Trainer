@@ -29,6 +29,9 @@ html, body {
   min-height: 100vh;
   min-height: 100dvh;
   touch-action: manipulation;
+  overscroll-behavior-y: contain;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 .app {
@@ -38,11 +41,12 @@ html, body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: 76px;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
 }
 
 header {
-  padding: 14px 16px 10px;
+  padding: 12px 14px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -51,7 +55,7 @@ header {
 
 header h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.2px;
   white-space: nowrap;
@@ -85,12 +89,12 @@ header h1 {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
 }
 .icon-btn.active {
@@ -101,7 +105,7 @@ header h1 {
 
 main {
   flex: 1;
-  padding: 0 16px 16px;
+  padding: 0 14px 16px;
 }
 
 .tab-panel {
@@ -146,15 +150,17 @@ nav.bottom-nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 6px 2px;
+  gap: 4px;
+  padding: 8px 2px;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   border-radius: 10px;
+  user-select: none;
+  -webkit-user-select: none;
   transition: color 0.15s, background 0.15s;
 }
-.nav-btn .ico { font-size: 17px; line-height: 1; }
+.nav-btn .ico { font-size: 19px; line-height: 1; }
 .nav-btn.active { color: var(--accent); background: var(--accent-dim); }
 
 /* Common */
@@ -171,10 +177,13 @@ nav.bottom-nav {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 11px 15px;
-  font-size: 14px;
+  padding: 12px 16px;
+  min-height: 44px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   transition: transform 0.08s, background 0.15s, border-color 0.15s;
   display: inline-flex;
   align-items: center;
@@ -185,7 +194,7 @@ nav.bottom-nav {
 .btn:disabled { opacity: 0.55; cursor: default; }
 .btn.primary { background: var(--accent); color: #081220; border-color: transparent; }
 .btn.danger { background: var(--bad-dim); color: var(--bad); border-color: rgba(248, 113, 113, 0.35); }
-.btn.small { padding: 7px 11px; font-size: 13px; border-radius: 10px; }
+.btn.small { padding: 8px 13px; min-height: 38px; font-size: 13px; border-radius: 10px; }
 
 .muted { color: var(--muted); font-size: 13px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -204,32 +213,44 @@ nav.bottom-nav {
   background: none;
   border: none;
   color: var(--muted);
-  padding: 8px;
+  padding: 10px 6px;
+  min-height: 40px;
   border-radius: 9px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .mode-switch-btn.active { background: var(--surface2); color: var(--text); }
 
 .chips-row {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
-  padding-bottom: 6px;
-  scrollbar-width: thin;
+  padding: 2px 2px 8px;
+  margin: 0 -2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
 }
+.chips-row::-webkit-scrollbar { display: none; }
 .chip-btn {
   flex: 0 0 auto;
+  scroll-snap-align: center;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--muted);
-  padding: 7px 12px;
+  padding: 9px 14px;
+  min-height: 38px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .chip-btn.active {
   color: var(--accent);
@@ -243,11 +264,11 @@ nav.bottom-nav {
   border: 1px solid var(--border);
   border-radius: 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 15px;
+  font-size: 16px;
   padding: 10px 12px;
 }
 .text-area, .text-input { width: 100%; resize: vertical; }
-select { font-family: inherit; padding: 6px 10px; font-size: 14px; }
+select { font-family: inherit; padding: 8px 10px; font-size: 16px; min-height: 40px; }
 .inline-select { display: inline-flex; align-items: center; gap: 6px; }
 
 .toggle-row {
@@ -418,8 +439,9 @@ select { font-family: inherit; padding: 6px 10px; font-size: 14px; }
 
 .opt-btn {
   background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
-  border-radius: 14px; padding: 16px 8px; font-size: 22px; font-weight: 800;
-  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  border-radius: 16px; padding: 18px 8px; min-height: 70px; font-size: 24px; font-weight: 800;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  user-select: none; -webkit-user-select: none;
 }
 .opt-btn:active { transform: scale(0.96); }
 .opt-btn:disabled { cursor: default; }
@@ -464,7 +486,7 @@ select { font-family: inherit; padding: 6px 10px; font-size: 14px; }
 .key-result { font-size: 13px; font-weight: 700; min-height: 18px; font-family: inherit; }
 
 .morse-key-btn {
-  width: 100%; height: 146px; margin: 12px 0 10px; border-radius: 22px;
+  width: 100%; height: 170px; margin: 12px 0 10px; border-radius: 22px;
   border: 2px solid var(--border);
   background: radial-gradient(circle at 50% 35%, #2a3448, #161b25);
   color: var(--text); font-size: 17px; font-weight: 800; letter-spacing: 1px;
@@ -484,7 +506,7 @@ select { font-family: inherit; padding: 6px 10px; font-size: 14px; }
 
 .paddle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 10px; }
 .morse-paddle-btn {
-  height: 146px; border-radius: 22px; border: 2px solid var(--border);
+  height: 170px; border-radius: 22px; border: 2px solid var(--border);
   background: radial-gradient(circle at 50% 35%, #2a3448, #161b25);
   color: var(--text); font-size: 40px; font-weight: 800; line-height: 1;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -606,3 +628,11 @@ select { font-family: inherit; padding: 6px 10px; font-size: 14px; }
 }
 .ach-ico { font-size: 24px; line-height: 1.2; }
 .ach-title { font-size: 13px; font-weight: 700; margin: 2px 0; }
+
+@media (max-width: 400px) {
+  header h1 { font-size: 15px; }
+  .badge { font-size: 11px; padding: 3px 7px; }
+  .alpha-grid { gap: 6px; }
+  .alpha-card { padding: 8px 4px 6px; }
+  .stat-row-v2 { grid-template-columns: 22px 54px 1fr 90px; gap: 6px; }
+}

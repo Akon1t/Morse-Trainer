@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'morse-trainer-v10';
+const CACHE = 'morse-trainer-v11';
 const ASSETS = [
   './',
   './index.html',
