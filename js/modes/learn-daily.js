@@ -244,18 +244,28 @@
 
     keyCharTimer = setTimeout(() => {
       if (!root || !keyBuf) return;
-      locked = true;
       const got = MT.REVERSE[keyBuf] || '?';
       keyBuf = '';
+      const bufEl2 = root.querySelector('#dlEchoBuf');
+      if (bufEl2) bufEl2.textContent = '';
       const ok = MT.record('key', currentTarget, got, { koch: false });
       totalQuestions += 1;
-      if (ok) totalRight += 1;
-      const fb = root.querySelector('#dlEchoFb');
-      if (fb) {
-        fb.style.color = ok ? 'var(--ok)' : 'var(--bad)';
-        fb.textContent = ok ? `Верно! ${currentTarget}` : `Передано ${got}, нужно ${currentTarget} (${MT.MORSE[currentTarget]})`;
+      if (ok) {
+        locked = true;
+        totalRight += 1;
+        const fb = root.querySelector('#dlEchoFb');
+        if (fb) {
+          fb.style.color = 'var(--ok)';
+          fb.textContent = `Верно! ${currentTarget}`;
+        }
+        timer = setTimeout(() => { if (root) advance(); }, 850);
+      } else {
+        const fb = root.querySelector('#dlEchoFb');
+        if (fb) {
+          fb.style.color = 'var(--bad)';
+          fb.textContent = `Передано ${got}, нужно ${currentTarget} (${MT.MORSE[currentTarget]}) — попробуйте ещё раз`;
+        }
       }
-      timer = setTimeout(() => { if (root) advance(); }, 950);
     }, Math.max(300, dot * 3.5 * 1000));
   }
 
@@ -268,7 +278,10 @@
     body.innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="muted" style="margin-bottom:8px;">Услышьте символ и повторите его ключом</div>
-        <button type="button" class="btn small primary" id="dlEchoPlay">▶ Повторить</button>
+        <div class="row" style="justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn small primary" id="dlEchoPlay">▶ Повторить</button>
+          <button type="button" class="btn small" id="dlEchoSkip">Пропустить →</button>
+        </div>
         <div id="dlEchoBuf" style="font-size:24px; color:var(--accent); min-height:30px; margin-top:8px;"></div>
         <div id="dlEchoFb" class="muted" style="min-height:20px; font-weight:700;"></div>
       </div>
@@ -276,6 +289,12 @@
     `;
     body.querySelector('#dlEchoPlay').addEventListener('click', () => {
       MT.audio.playCode(MT.MORSE[currentTarget], { noise: false });
+    });
+    body.querySelector('#dlEchoSkip').addEventListener('click', () => {
+      if (locked) return;
+      clearTimeout(keyCharTimer);
+      keyBuf = '';
+      advance();
     });
     const kBtn = body.querySelector('#dlEchoKey');
     kBtn.addEventListener('pointerdown', (e) => {
