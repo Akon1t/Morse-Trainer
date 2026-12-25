@@ -16,6 +16,7 @@
     srs: {},
     achievements: {},
     daily: {},
+    dailyLesson: { date: '', mins: '0.0', pct: 0, right: 0, total: 0 },
     records: { copyWpm: 0, keyWpm: 0, bestStreak: 0, icrStreak: 0, qsosCompleted: 0, dailyLessons: 0 },
     keyer: { dotEst: 0.08 },
     ui: {
@@ -94,6 +95,7 @@
     if (!isPlainObject(st.srs)) st.srs = {};
     if (!isPlainObject(st.achievements)) st.achievements = {};
     if (!isPlainObject(st.daily)) st.daily = {};
+    if (!isPlainObject(st.dailyLesson)) st.dailyLesson = { date: '', mins: '0.0', pct: 0, right: 0, total: 0 };
 
     st.records.copyWpm = Math.max(0, Number(st.records.copyWpm) || 0);
     st.records.keyWpm = Math.max(0, Number(st.records.keyWpm) || 0);

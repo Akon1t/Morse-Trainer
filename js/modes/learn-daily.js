@@ -39,6 +39,10 @@
     totalQuestions = 0;
     startedAt = Date.now();
     confGroup = MT.CONFUSABLE_GROUPS[Math.floor(Math.random() * MT.CONFUSABLE_GROUPS.length)];
+    if (MT.state.dailyLesson) {
+      MT.state.dailyLesson.date = '';
+      MT.save();
+    }
     renderStage();
   }
 
@@ -285,21 +289,34 @@
     MT.audio.playCode(MT.MORSE[currentTarget], { noise: false });
   }
 
-  function renderDone() {
+  function renderDone(fromSaved) {
     keyIsDown = false;
     locked = true;
     MT.audio.keyUp();
     MT.audio.stop();
-    const mins = Math.max(0.1, (Date.now() - startedAt) / 60000).toFixed(1);
-    const pct = totalQuestions > 0 ? Math.round((totalRight / totalQuestions) * 100) : 0;
-    MT.state.records.dailyLessons = (MT.state.records.dailyLessons || 0) + 1;
-    MT.save();
-    MT.checkAchievements();
+
+    let mins, pct, right, total;
+    if (fromSaved && MT.state.dailyLesson && MT.state.dailyLesson.date === MT.dateKey(new Date())) {
+      mins = MT.state.dailyLesson.mins;
+      pct = MT.state.dailyLesson.pct;
+      right = MT.state.dailyLesson.right;
+      total = MT.state.dailyLesson.total;
+    } else {
+      mins = Math.max(0.1, (Date.now() - startedAt) / 60000).toFixed(1);
+      pct = totalQuestions > 0 ? Math.round((totalRight / totalQuestions) * 100) : 0;
+      right = totalRight;
+      total = totalQuestions;
+      MT.state.dailyLesson = { date: MT.dateKey(new Date()), mins, pct, right, total };
+      MT.state.records.dailyLessons = (MT.state.records.dailyLessons || 0) + 1;
+      MT.save();
+      MT.checkAchievements();
+    }
+
     root.innerHTML = `
       <div class="card" style="text-align:center; padding:24px 16px;">
         <div style="font-size:40px;">🎉</div>
         <h2 style="margin:8px 0 4px;">Урок дня завершён!</h2>
-        <div class="muted" style="margin-bottom:14px;">Время: ${mins} мин · Точность: ${pct}% (${totalRight}/${totalQuestions})</div>
+        <div class="muted" style="margin-bottom:14px;">Время: ${mins} мин · Точность: ${pct}% (${right}/${total})</div>
         <button type="button" class="btn primary" id="dlAgainBtn">Пройти ещё раз</button>
       </div>
     `;
@@ -328,7 +345,15 @@
   MT.modes.learn_daily = {
     mount(container) {
       root = container;
-      resetLesson();
+      const today = MT.dateKey(new Date());
+      if (MT.state.dailyLesson && MT.state.dailyLesson.date === today) {
+        stageIdx = STAGES.length;
+        renderDone(true);
+      } else if (startedAt > 0 && stageIdx < STAGES.length) {
+        renderStage();
+      } else {
+        resetLesson();
+      }
     },
     unmount() {
       clearTimeout(timer);
