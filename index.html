@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Тренажёр Морзе</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Тренажёр Морзе</h1>
+    <div class="header-right">
+      <div class="badge streak" id="headerStreak">🔥0</div>
+      <div class="badge" id="headerGoal">0/10 мин</div>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-label="Настройки">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-alphabet" class="tab-panel active"></section>
+    <section id="tab-learn" class="tab-panel"></section>
+    <section id="tab-key" class="tab-panel"></section>
+    <section id="tab-translator" class="tab-panel"></section>
+    <section id="tab-progress" class="tab-panel"></section>
+    <section id="tab-settings" class="tab-panel"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="alphabet"><span class="ico">Aa</span>Алфавит</button>
+      <button class="nav-btn" data-tab="learn"><span class="ico">♪</span>Учёба</button>
+      <button class="nav-btn" data-tab="key"><span class="ico">●</span>Ключ</button>
+      <button class="nav-btn" data-tab="translator"><span class="ico">⇄</span>Перевод</button>
+      <button class="nav-btn" data-tab="progress"><span class="ico">◩</span>Прогресс</button>
+    </div>
+  </nav>
+</div>
+
+<div class="lamp" id="lamp" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/modes/alphabet.js"></script>
+<script src="js/modes/learn-listen.js"></script>
+<script src="js/modes/learn-icr.js"></script>
+<script src="js/modes/learn-headcopy.js"></script>
+<script src="js/modes/learn-read.js"></script>
+<script src="js/modes/learn-copy.js"></script>
+<script src="js/modes/learn-confusables.js"></script>
+<script src="js/modes/learn-words.js"></script>
+<script src="js/modes/learn-qso.js"></script>
+<script src="js/modes/learn-daily.js"></script>
+<script src="js/modes/learn.js"></script>
+<script src="js/modes/keyer.js"></script>
+<script src="js/modes/translator.js"></script>
+<script src="js/modes/progress.js"></script>
+<script src="js/modes/settings.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
